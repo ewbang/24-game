@@ -1,1498 +1,1255 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#f7f5ef" />
-<link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg" />
-<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
-<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png" />
-<link rel="apple-touch-icon" href="assets/favicon-192.png" />
-<title>24点游戏 - 在线玩算24点 | 凑廿四</title>
-<meta name="description" content="在线玩24点游戏：4张牌用加减乘除算出24，支持撤销、分步提示与精确分数解法，三种难度即开即玩。想随时随地练习？扫码体验「凑廿四」微信小程序。" />
-<meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8fb">
+  <meta name="description" content="在线小游戏合集：24点、2048、经典扫雷网页版，打开浏览器就能玩。无需下载安装，无需注册登录，手机触屏也能玩。">
+  <title>小游戏在线玩 - 2048、扫雷、24点网页版免安装 | 小游戏集合</title>
+  <link rel="canonical" href="https://game.ewbang.com/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
 
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="凑廿四 · 24点游戏" />
-<meta property="og:locale" content="zh_CN" />
-<meta property="og:title" content="24点游戏 - 在线玩算24点 | 凑廿四" />
-<meta property="og:description" content="4张牌，加减乘除，算出24。支持精确分数解法与分步提示；扫码即可在「凑廿四」微信小程序继续玩。" />
-<meta property="og:url" content="/" />
-<meta property="og:image" content="assets/miniprogram-qr.jpg" />
-<meta property="og:image:width" content="1280" />
-<meta property="og:image:height" content="1280" />
-<meta property="og:image:alt" content="凑廿四微信小程序码" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="24点游戏 - 在线玩算24点 | 凑廿四" />
-<meta name="twitter:description" content="4张牌，加减乘除，算出24。支持精确分数解法与分步提示。" />
-<meta name="twitter:image" content="assets/miniprogram-qr.jpg" />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="小游戏集合">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="小游戏在线玩 - 2048、扫雷、24点网页版免安装">
+  <meta property="og:description" content="24点、2048、经典扫雷三款网页小游戏，打开浏览器就能玩，无需下载安装、无需注册登录，手机触屏也适配。">
+  <meta property="og:url" content="https://game.ewbang.com/">
+  <meta property="og:image" content="https://game.ewbang.com/24point/assets/favicon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="小游戏在线玩 - 2048、扫雷、24点网页版免安装">
+  <meta name="twitter:description" content="24点、2048、经典扫雷三款网页小游戏，打开浏览器就能玩。">
+  <script>
+!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"LOwt4L5n6htfzfhJ",ck:"LOwt4L5n6htfzfhJ"});
+</script>
+  <link rel="icon" href="24point/assets/favicon-192.png">
+  <script>
+    // 首屏前应用主题，避免闪白；与各游戏页共用同一份偏好
+    (function () {
+      var theme = "light";
+      try {
+        var saved = localStorage.getItem("gamehub.theme");
+        if (saved === "light" || saved === "dark") {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          theme = "dark";
+        }
+      } catch (e) {}
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <style>
+    /* ============================================================
+       Tokens
+       ============================================================ */
+    :root {
+      --page: #f6f8fb;
+      --page-2: #eef2f8;
+      --card: #ffffff;
+      --ink: #0d1220;
+      --ink-soft: #1b2235;
+      --muted: #5b6180;
+      --faint: #6e7488;
+      --border: #e7e8f0;
+      --border-2: #dcdeeb;
 
-<script type="application/ld+json">
+      --brand: #0f766e;
+      --brand-deep: #0b5a54;
+      --brand-accent: #14b8a6;
+
+      --c-puzzle: #0f766e;
+      --c-puzzle-ink: #0b5a54;
+      --c-number: #c2830c;
+      --c-number-ink: #7d5304;
+      --c-classic: #6b4de6;
+      --c-classic-ink: #4f34c9;
+
+      /* 选中态深底上使用的亮色圆点 */
+      --c-puzzle-bright: #4fd1c5;
+      --c-number-bright: #eeb043;
+      --c-classic-bright: #9b86f5;
+
+      --on-ink: #ffffff;
+      --dot-opacity: 21%;
+
+      --r-s: 12px;
+      --r: 18px;
+      --r-l: 24px;
+      --sh-s: 0 1px 2px rgba(13, 18, 32, .04), 0 4px 14px rgba(13, 18, 32, .05);
+      --sh: 0 2px 6px rgba(13, 18, 32, .05), 0 16px 40px rgba(13, 18, 32, .09);
+      --wrap: 1120px;
+    }
+
+    :root[data-theme="dark"] {
+      --page: #0b0f1a;
+      --page-2: #171f31;
+      --card: #131a29;
+      --ink: #eef1f8;
+      --ink-soft: #dde2ee;
+      --muted: #9aa2ba;
+      --faint: #7b839c;
+      --border: #232b3d;
+      --border-2: #2e3750;
+
+      --brand: #4fd1c5;
+      --brand-deep: #5fdfd2;
+      --brand-accent: #7ff0e2;
+
+      --c-puzzle: #4fd1c5;
+      --c-puzzle-ink: #5fdfd2;
+      --c-number: #eeb043;
+      --c-number-ink: #f2b855;
+      --c-classic: #a68cff;
+      --c-classic-ink: #bda9ff;
+
+      --on-ink: #0a1414;
+      --dot-opacity: 12%;
+
+      --sh-s: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 14px rgba(0, 0, 0, .24);
+      --sh: 0 2px 6px rgba(0, 0, 0, .34), 0 18px 44px rgba(0, 0, 0, .4);
+    }
+
+    /* 卡片配色由 data-c 驱动 */
+    [data-c="puzzle"] { --c: var(--c-puzzle); --c-ink: var(--c-puzzle-ink); }
+    [data-c="number"] { --c: var(--c-number); --c-ink: var(--c-number-ink); }
+    [data-c="classic"] { --c: var(--c-classic); --c-ink: var(--c-classic-ink); }
+
+    /* ============================================================
+       Base
+       ============================================================ */
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: var(--page);
+      font-family: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB",
+                   "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: 640px;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(760px 380px at 88% -12%, color-mix(in srgb, var(--brand) 15%, transparent), transparent 70%),
+        radial-gradient(620px 320px at 4% 8%, color-mix(in srgb, var(--c-classic) 11%, transparent), transparent 70%);
+    }
+
+    h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+    p { margin: 0; }
+    a { color: inherit; }
+
+    ::selection { background: color-mix(in srgb, var(--brand) 24%, transparent); }
+
+    :focus-visible {
+      outline: 3px solid var(--brand);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip {
+      position: absolute;
+      left: 16px;
+      top: -60px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--brand-deep);
+      color: var(--on-ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: top .18s ease;
+    }
+    .skip:focus { top: 16px; }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(var(--wrap), 100% - 40px);
+      margin-inline: auto;
+    }
+
+    /* ============================================================
+       Nav
+       ============================================================ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--page) 82%, transparent);
+      backdrop-filter: saturate(1.6) blur(12px);
+      -webkit-backdrop-filter: saturate(1.6) blur(12px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      display: grid;
+      grid-template-columns: repeat(2, 9px);
+      gap: 4px;
+      place-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+      box-shadow: 0 5px 12px color-mix(in srgb, var(--brand) 22%, transparent);
+    }
+    .brand-mark i { width: 9px; height: 9px; border-radius: 2.5px; background: #fff; }
+    .brand-mark i:nth-child(2) { opacity: .6; }
+    .brand-mark i:nth-child(3) { opacity: .78; }
+    .brand-mark i:nth-child(4) { background: #f2cd6b; }
+
+    .brand-name { font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+    .brand-name span { color: var(--muted); font-weight: 600; }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 0 13px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--card);
+      color: var(--muted);
+      font: 600 13.5px/1 inherit;
+      cursor: pointer;
+      transition: color .16s, border-color .16s, background-color .16s;
+    }
+    .icon-btn:hover {
+      color: var(--ink);
+      border-color: color-mix(in srgb, var(--brand) 40%, var(--border));
+    }
+    .icon-btn svg { width: 16px; height: 16px; }
+    .icon-btn .lbl { display: inline; }
+
+    /* ============================================================
+       Hero
+       ============================================================ */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .78fr);
+      align-items: center;
+      gap: 48px;
+      padding: 68px 0 56px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      color: var(--brand-deep);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--brand), var(--brand-accent));
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.6vw, 52px);
+      letter-spacing: -.03em;
+      text-wrap: balance;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(100deg, #0b5a54 0%, #0e7168 38%, #118a80 72%, #12998b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    :root[data-theme="dark"] .hero h1 em {
+      background: linear-gradient(100deg, #5fdfd2 0%, #7ff0e2 46%, #a68cff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      max-width: 34em;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 16.5px;
+      line-height: 1.75;
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin: 26px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .hero-points li {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .hero-points li::before {
+      content: "";
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--brand) 16%, transparent);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 40%, transparent);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230f766e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 8.4l2.2 2.2 4.8-5'/%3E%3C/svg%3E");
+      background-size: 11px;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+    :root[data-theme="dark"] .hero-points li::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%234fd1c5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 8.4l2.2 2.2 4.8-5'/%3E%3C/svg%3E");
+    }
+
+    /* hero artwork: abstract node network */
+    .hero-art {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      justify-self: end;
+    }
+    .hero-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .hero-art .edge {
+      stroke: color-mix(in srgb, var(--brand) 46%, var(--c-classic));
+      stroke-width: 1.4;
+      fill: none;
+      opacity: .38;
+      stroke-linecap: round;
+    }
+    .hero-art .node { fill: var(--brand); }
+    .hero-art .node--alt { fill: var(--c-classic); }
+    .hero-art .node--warm { fill: var(--c-number); }
+    .hero-art .speck { fill: color-mix(in srgb, var(--brand) 55%, transparent); }
+
+    /* ============================================================
+       Browse / filters
+       ============================================================ */
+    .browse {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding: 8px 0 0;
+    }
+
+    .browse-label {
+      margin: 26px 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--ink-soft);
+      font: 600 14px/1 inherit;
+      cursor: pointer;
+      transition: color .16s, border-color .16s, background-color .16s, transform .16s;
+    }
+    .pill::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--dot, var(--faint));
+      transition: background-color .16s;
+    }
+    .pill:hover {
+      transform: translateY(-1px);
+      border-color: color-mix(in srgb, var(--dot, var(--brand)) 42%, var(--border));
+    }
+    .pill[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--page);
+    }
+    .pill[aria-pressed="true"]::before { background: var(--dot-bright, var(--brand-accent)); }
+
+    :root[data-theme="dark"] .pill[aria-pressed="true"] {
+      background: color-mix(in srgb, var(--brand) 20%, var(--card));
+      border-color: color-mix(in srgb, var(--brand) 44%, var(--border));
+      color: var(--ink);
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--brand) 16%, transparent);
+    }
+    :root[data-theme="dark"] .pill[aria-pressed="true"]::before { background: var(--dot, var(--brand)); }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: min(300px, 100%);
+      min-height: 42px;
+      padding: 0 14px;
+      margin-bottom: 26px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      transition: border-color .16s, box-shadow .16s;
+    }
+    .search:focus-within {
+      border-color: color-mix(in srgb, var(--brand) 55%, var(--border));
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 14%, transparent);
+    }
+    .search svg { flex: none; width: 16px; height: 16px; color: var(--faint); }
+    .search input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+    }
+    .search input::placeholder { color: var(--faint); }
+
+    /* ============================================================
+       Section head
+       ============================================================ */
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .sec-head h2 {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-size: clamp(24px, 2.6vw, 30px);
+    }
+    .sec-head .cnt {
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    /* ============================================================
+       Cards
+       ============================================================ */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .gcard {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      box-shadow: var(--sh-s);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .gcard:hover {
+      transform: translateY(-4px);
+      border-color: color-mix(in srgb, var(--c) 38%, var(--border));
+      box-shadow: var(--sh);
+    }
+
+    .thumb {
+      position: relative;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 16 / 10;
+      background:
+        radial-gradient(circle, color-mix(in srgb, var(--c) var(--dot-opacity), transparent) 1.15px, transparent 1.6px) 0 0 / 13px 13px,
+        color-mix(in srgb, var(--c) 8%, var(--card));
+      border-bottom: 1px solid color-mix(in srgb, var(--c) 14%, var(--border));
+    }
+    .thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(52% 56% at 50% 48%, color-mix(in srgb, var(--card) 46%, transparent), transparent 74%);
+    }
+
+    .thumb-ic {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+      border-radius: 21px;
+      background: var(--card);
+      color: var(--c);
+      box-shadow:
+        0 1px 2px rgba(13, 18, 32, .08),
+        0 10px 22px color-mix(in srgb, var(--c) 22%, transparent);
+      transition: transform .22s cubic-bezier(.2, .8, .2, 1);
+    }
+    .thumb-ic svg { width: 42px; height: 42px; }
+    .gcard:hover .thumb-ic { transform: scale(1.045) rotate(-3deg); }
+
+    .badge {
+      position: absolute;
+      z-index: 2;
+      top: 13px;
+      left: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--card) 88%, transparent);
+      border: 1px solid color-mix(in srgb, var(--c) 30%, var(--border));
+      color: var(--c-ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .badge::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--c);
+    }
+
+    .gbody {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 18px 20px 20px;
+    }
+
+    .kicker {
+      margin-bottom: 7px;
+      color: var(--c-ink);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .gcard h3 { font-size: 21px; letter-spacing: -.025em; }
+
+    .gdesc {
+      flex: 1;
+      margin: 9px 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.68;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+
+    .gfoot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .cat i {
+      flex: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--c);
+    }
+    .cat span {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .play {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+      background: color-mix(in srgb, var(--c) 11%, var(--card));
+      color: var(--c-ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color .18s, color .18s, border-color .18s;
+    }
+    .play svg { width: 11px; height: 11px; }
+    .gcard:hover .play {
+      background: var(--c-ink);
+      border-color: var(--c-ink);
+      color: var(--on-ink);
+    }
+
+    /* ============================================================
+       Empty state + soon strip
+       ============================================================ */
+    .empty {
+      padding: 64px 24px;
+      text-align: center;
+      border: 1.5px dashed var(--border-2);
+      border-radius: var(--r);
+      background: color-mix(in srgb, var(--card) 70%, transparent);
+    }
+    .empty strong { display: block; margin-bottom: 7px; font-size: 16.5px; }
+    .empty span { color: var(--muted); font-size: 14px; }
+
+    .soon {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 22px;
+      padding: 20px 22px;
+      border: 1.5px dashed var(--border-2);
+      border-radius: var(--r);
+      background: color-mix(in srgb, var(--card) 55%, transparent);
+    }
+    .soon-mark {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--brand);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .soon strong { display: block; font-size: 15px; letter-spacing: -.01em; }
+    .soon p { margin-top: 3px; color: var(--muted); font-size: 13.5px; }
+
+    /* ============================================================
+       Footer
+       ============================================================ */
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 64px;
+      padding: 26px 0 40px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .foot-brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; color: var(--ink-soft); }
+    .foot-brand .brand-mark { width: 24px; height: 24px; border-radius: 7px; grid-template-columns: repeat(2, 6px); gap: 3px; }
+    .foot-brand .brand-mark i { width: 6px; height: 6px; border-radius: 1.5px; }
+
+    /* ============================================================
+       Responsive
+       ============================================================ */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; gap: 34px; padding: 52px 0 44px; }
+      .hero-art { justify-self: start; max-width: 380px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .thumb { aspect-ratio: 16 / 9; }
+    }
+
+    @media (max-width: 760px) {
+      .browse { align-items: stretch; }
+      .search { width: 100%; margin-bottom: 22px; }
+      .browse-left { flex: 1 1 100%; }
+      .pills { margin-bottom: 18px; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 32px); }
+      .nav-inner { height: 60px; }
+      .icon-btn .lbl { display: none; }
+      .icon-btn { width: 42px; padding: 0; }
+
+      .hero { padding: 40px 0 34px; }
+      .hero-art { display: none; }
+      .hero-sub { font-size: 15.5px; }
+      .hero-points { gap: 8px 16px; margin-top: 20px; }
+      .hero-points li { font-size: 13px; }
+
+      .grid { grid-template-columns: 1fr; gap: 16px; }
+      .thumb { aspect-ratio: auto; height: 146px; }
+      .thumb-ic { width: 62px; height: 62px; border-radius: 18px; }
+      .thumb-ic svg { width: 35px; height: 35px; }
+      .gbody { padding: 16px 18px 18px; }
+      .gcard h3 { font-size: 19px; }
+
+      .soon { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px; }
+      .foot { margin-top: 44px; flex-direction: column; align-items: flex-start; gap: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .gcard:hover { transform: none; }
+      .gcard:hover .thumb-ic { transform: none; }
+    }
+
+    /* ============================================================
+       About / FAQ — 正文区（偏抓取与长尾覆盖，视觉沿用门户层）
+       ============================================================ */
+    .faq { margin-top: 56px; }
+    .faq-lead {
+      max-width: 42em;
+      margin: -6px 0 22px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.85;
+      text-wrap: pretty;
+    }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+    .faq-item {
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--r-s);
+      background: var(--card);
+      box-shadow: var(--sh-s);
+    }
+    .faq-item summary {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.5;
+      list-style: none;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::before {
+      content: "Q";
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--brand) 13%, transparent);
+      color: var(--brand-deep);
+      font: 800 10.5px/1 system-ui, -apple-system, sans-serif;
+      letter-spacing: 0;
+    }
+    .faq-item[open] summary::before {
+      background: var(--brand-deep);
+      color: var(--on-ink);
+    }
+    .faq-item p {
+      margin: 10px 0 0 28px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      text-wrap: pretty;
+    }
+    .faq-item p a { color: var(--brand-deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    @media (max-width: 760px) {
+      .faq { margin-top: 40px; }
+      .faq-grid { grid-template-columns: 1fr; gap: 10px; }
+    }
+  </style>
+
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "凑廿四 · 24点游戏",
-  "alternateName": ["24点游戏", "算24点", "24点在线"],
-  "applicationCategory": "GameApplication",
-  "operatingSystem": "Any",
-  "description": "在线24点游戏。四张牌用加减乘除合并，每个数字用一次，算出24即获胜。支持精确分数运算、三级难度、分步提示与撤销。",
-  "inLanguage": "zh-CN",
-  "isAccessibleForFree": true,
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
-  "featureList": [
-    "两张牌与四则运算符合并",
-    "精确分数运算",
-    "入门、标准、挑战三级难度",
-    "三级分步提示",
-    "撤销、重来与交换运算顺序",
-    "微信小程序入口"
-  ]
-}
-</script>
-<script>
-!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"LONUxYndoBNAuS4X",ck:"LONUxYndoBNAuS4X"});
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
+  "@graph": [
     {
-      "@type": "Question",
-      "name": "24点游戏的规则是什么？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "从四个1到13的数字出发，每次选两张牌和一个加、减、乘或除运算符合并成一张新牌。每个数字必须且只能使用一次，最终剩下的数字恰好等于24即为胜利。"
-      }
+      "@type": "WebSite",
+      "@id": "https://game.ewbang.com/#website",
+      "name": "小游戏集合",
+      "alternateName": ["网页小游戏合集", "在线小游戏", "小游戏在线玩"],
+      "url": "https://game.ewbang.com/",
+      "inLanguage": "zh-CN",
+      "description": "收录 24 点、2048、经典扫雷三款网页小游戏的在线游戏库，无需下载安装、无需注册登录，打开浏览器即可开始。"
     },
     {
-      "@type": "Question",
-      "name": "算24点时出现分数结果算不算正确？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "算正确。24点允许中间结果为分数。例如牌面3、3、8、8的解法是8 ÷ (3 − 8 ÷ 3) = 24，其中8 ÷ 3就是分数。本站使用精确有理数运算，不会出现浮点误差。"
-      }
+      "@type": "ItemList",
+      "name": "网页小游戏列表",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "24点游戏（凑廿四）",
+          "url": "https://game.ewbang.com/24point/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "2048 数字合并小游戏",
+          "url": "https://game.ewbang.com/2048/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "经典扫雷小游戏",
+          "url": "https://game.ewbang.com/minesweeper/"
+        }
+      ]
     },
     {
-      "@type": "Question",
-      "name": "算24点有哪些常用技巧？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "优先寻找3×8、4×6、2×12等能得到24的因数对；若三个数已凑出24，可尝试把第四个数构造成1或0；当加减乘都走不通时，考虑用除法构造分数。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "3 3 8 8 怎么算24点？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "8 ÷ (3 − 8 ÷ 3) = 24。这是需要分数中间值的经典难题：先算8 ÷ 3 = 8/3，再算3 − 8/3 = 1/3，最后8 ÷ 1/3 = 24。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "入门、标准和挑战难度有什么区别？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "入门模式的数字范围是1到10；标准模式为1到13；挑战模式保证题目必须使用除法才能解出。所有模式发出的牌面都确保有解。"
-      }
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这些网页小游戏需要下载或安装吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。整个站点是纯静态页面，打开链接就能开始，不弹安装包、不走应用商店；手机浏览器同样直接可玩。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "手机上能玩这些在线小游戏吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。2048 支持手指滑动换方向，扫雷支持长按插旗，24 点直接点选牌面与运算符，页面针对触屏做了适配，横屏竖屏都能操作。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "24点、2048、扫雷分别练什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "24 点练四则运算与心算，要求四个数字各用一次凑出 24；2048 练空间规划与合并时机，目标是在 4×4 棋盘合出 2048；扫雷练逻辑推理，根据周围数字排除地雷位置。三款都偏益智，一局两三分钟。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "最高分会保存在哪里？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2048 的最高分与扫雷的最佳用时存在浏览器本地（localStorage），刷新页面不会丢；换设备、换浏览器或清空浏览数据后不会同步，站点没有账号体系。"
+          }
+        }
+      ]
     }
   ]
 }
-</script>
-<style>
-  :root{
-    --ink:#151a21;
-    --ink-2:#3d4653;
-    --muted:#78828f;
-    --line:#e6e1d6;
-    --line-2:#f0ece3;
-    --paper:#fffefb;
-    --accent:#0f766e;
-    --accent-2:#0b5f59;
-    --accent-soft:#e8f5f1;
-    --warn:#b45309;
-    --warn-soft:#fdf4e6;
-    --red:#c0392b;
-    --gold:#c9a227;
-    --shadow-s:0 1px 2px rgba(20,26,33,.06);
-    --shadow-m:0 10px 24px -14px rgba(20,26,33,.35);
-    --shadow-l:0 26px 60px -30px rgba(20,26,33,.5);
-    --r:18px;
-  }
-
-  *,*::before,*::after{ box-sizing:border-box; }
-  html,body{ height:100%; }
-  body{
-    margin:0;
-    min-height:100%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:34px 18px 44px;
-    color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-    -webkit-font-smoothing:antialiased;
-    background:
-      radial-gradient(900px 620px at 8% -12%, #fff9ea 0%, rgba(255,249,234,0) 62%),
-      radial-gradient(760px 560px at 96% -6%, #e7f4ef 0%, rgba(231,244,239,0) 58%),
-      radial-gradient(900px 700px at 50% 118%, #f6efe1 0%, rgba(246,239,225,0) 60%),
-      linear-gradient(180deg,#f8f6f0 0%,#f2efe7 100%);
-    background-attachment:fixed;
-  }
-
-  .app{ width:min(760px,100%); margin:auto; }
-
-  /* ---------- 顶部 ---------- */
-  .hdr{
-    display:flex; align-items:flex-end; justify-content:space-between;
-    gap:14px; flex-wrap:wrap; margin-bottom:14px; padding:0 4px;
-  }
-  .brand{ display:flex; align-items:baseline; gap:8px; margin:0; font-size:inherit; font-weight:inherit; }
-  .brand-mark{ align-self:center; width:36px; height:36px; flex:0 0 auto; margin-right:2px; }
-  .brand b{
-    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
-    font-size:30px; line-height:1; letter-spacing:.02em; font-weight:700;
-    color:var(--ink);
-  }
-  .brand span{
-    font-size:12px; letter-spacing:.12em; color:var(--muted); font-weight:500;
-    padding-bottom:2px;
-  }
-  .hstats{ display:flex; gap:8px; flex-wrap:wrap; }
-  .pill{
-    display:inline-flex; align-items:center; gap:6px;
-    padding:7px 11px; border-radius:999px;
-    background:rgba(255,255,255,.72);
-    border:1px solid var(--line);
-    box-shadow:var(--shadow-s);
-    font-size:12px; color:var(--muted);
-    font-variant-numeric:tabular-nums;
-  }
-  .pill b{ font-size:13px; color:var(--ink); font-weight:700; }
-
-  .bar{
-    display:flex; align-items:center; justify-content:space-between;
-    gap:12px; margin-bottom:12px; padding:0 4px;
-  }
-  .seg{
-    display:inline-flex; padding:3px; border-radius:999px;
-    background:rgba(255,255,255,.66); border:1px solid var(--line);
-    box-shadow:var(--shadow-s);
-  }
-  .seg button{
-    appearance:none; border:0; background:transparent; cursor:pointer;
-    font:inherit; font-size:12.5px; color:var(--muted);
-    padding:6px 14px; border-radius:999px; transition:color .18s, background .18s;
-  }
-  .seg button:hover{ color:var(--ink-2); }
-  .seg button.on{
-    background:var(--ink); color:#fff; font-weight:600;
-    box-shadow:0 2px 8px -2px rgba(20,26,33,.45);
-  }
-  .ghost{
-    appearance:none; cursor:pointer; font:inherit; font-size:12.5px;
-    color:var(--muted); background:rgba(255,255,255,.66);
-    border:1px solid var(--line); border-radius:999px;
-    padding:7px 13px; box-shadow:var(--shadow-s);
-    display:inline-flex; align-items:center; gap:7px;
-    transition:color .18s, border-color .18s;
-  }
-  .ghost:hover{ color:var(--ink-2); border-color:#d8d2c4; }
-  .ghost .led{
-    width:7px; height:7px; border-radius:50%; background:var(--accent);
-    box-shadow:0 0 0 3px rgba(15,118,110,.14);
-  }
-  .ghost.off .led{ background:#c7c2b6; box-shadow:none; }
-
-  /* ---------- 牌桌 ---------- */
-  .table{
-    position:relative;
-    padding:24px 22px 20px;
-    border-radius:26px;
-    background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.72));
-    border:1px solid rgba(255,255,255,.9);
-    box-shadow:
-      var(--shadow-l),
-      inset 0 1px 0 rgba(255,255,255,.9),
-      0 0 0 1px rgba(20,26,33,.045);
-    backdrop-filter:blur(8px);
-  }
-
-  .cards{
-    display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:14px;
-  }
-
-  .card{
-    position:relative;
-    appearance:none; cursor:pointer;
-    height:150px;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    gap:2px;
-    padding:10px 6px;
-    border-radius:16px;
-    border:1px solid var(--line);
-    background:linear-gradient(175deg,#ffffff 0%,#fdfbf5 100%);
-    color:var(--ink);
-    font:inherit;
-    box-shadow:var(--shadow-s), 0 12px 22px -18px rgba(20,26,33,.5);
-    transition:transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .16s, border-color .16s, background .16s;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .card:hover{ transform:translateY(-3px); box-shadow:var(--shadow-m); border-color:#dcd6c8; }
-  .card:active{ transform:translateY(-1px) scale(.99); }
-  .card:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
-
-  .card .suit{
-    position:absolute; top:10px; left:12px;
-    font-size:15px; line-height:1; color:#a9a294;
-  }
-  .card .suit.red{ color:#cf8078; }
-
-  .card .num{
-    font-size:44px; font-weight:700; line-height:1;
-    letter-spacing:-.03em; font-variant-numeric:tabular-nums;
-  }
-  .card .num.frac{ font-size:30px; letter-spacing:0; }
-
-  /* 竖式分数 */
-  .vf{
-    display:inline-flex; align-items:center; gap:.06em;
-    vertical-align:middle; line-height:1;
-  }
-  .vf-sign{ font-size:.82em; }
-  .vf-col{ display:inline-flex; flex-direction:column; align-items:center; }
-  .vf-n,.vf-d{ padding:0 .1em; }
-  .vf-bar{ display:block; width:100%; height:2px; background:currentColor; border-radius:1px; margin:.1em 0; }
-  .card .expr{
-    max-width:100%;
-    font-size:11.5px; line-height:1.25; color:var(--muted);
-    text-align:center; word-break:break-word;
-    min-height:14px;
-    padding:0 2px;
-  }
-  .card.merged{ background:linear-gradient(175deg,#ffffff 0%,#f7f6ef 100%); }
-  .card.merged .num{ color:var(--ink-2); }
-
-  .card.sel{
-    border-color:var(--accent);
-    background:linear-gradient(175deg,#ffffff 0%,#eefaf6 100%);
-    transform:translateY(-6px);
-    box-shadow:0 0 0 3px rgba(15,118,110,.15), 0 16px 30px -18px rgba(15,118,110,.55);
-  }
-  .card.sel .num{ color:var(--accent-2); }
-
-  .card.hint{
-    border-color:var(--gold);
-    box-shadow:0 0 0 3px rgba(201,162,39,.18), var(--shadow-m);
-    animation:hintPulse 1.6s ease-in-out infinite;
-  }
-
-  .card.deal{ animation:dealIn .46s cubic-bezier(.2,.85,.25,1) both; }
-  .card.pop{ animation:popIn .34s cubic-bezier(.2,.9,.3,1.2) both; }
-
-  @keyframes dealIn{
-    from{ transform:translateY(18px) rotate(-1.5deg) scale(.95); }
-    to{ transform:none; }
-  }
-  @keyframes popIn{
-    0%{ transform:scale(.88); box-shadow:0 0 0 0 rgba(15,118,110,.35); }
-    60%{ transform:scale(1.04); }
-    100%{ transform:scale(1); box-shadow:var(--shadow-s); }
-  }
-  @keyframes hintPulse{
-    0%,100%{ box-shadow:0 0 0 3px rgba(201,162,39,.14), var(--shadow-m); }
-    50%{ box-shadow:0 0 0 6px rgba(201,162,39,.05), var(--shadow-m); }
-  }
-
-  /* ---------- 运算符 ---------- */
-  .ops{
-    display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:12px; margin-top:18px;
-  }
-  .op{
-    appearance:none; cursor:pointer; font:inherit;
-    height:58px; border-radius:15px;
-    border:1px solid var(--line);
-    background:linear-gradient(180deg,#ffffff,#fbf9f3);
-    color:var(--ink-2);
-    font-size:26px; font-weight:600; line-height:1;
-    box-shadow:var(--shadow-s);
-    transition:all .15s cubic-bezier(.2,.8,.2,1);
-    -webkit-tap-highlight-color:transparent;
-  }
-  .op:hover{ border-color:#d8d2c4; transform:translateY(-2px); box-shadow:var(--shadow-m); }
-  .op:active{ transform:translateY(0) scale(.98); }
-  .op:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
-  .op.on{
-    background:linear-gradient(180deg,var(--accent),var(--accent-2));
-    border-color:var(--accent-2); color:#fff;
-    box-shadow:0 8px 18px -10px rgba(15,118,110,.85);
-  }
-
-  /* ---------- 操作条 ---------- */
-  .acts{
-    display:flex; flex-wrap:wrap; gap:8px;
-    margin-top:16px; align-items:center;
-  }
-  .acts button{
-    appearance:none; cursor:pointer; font:inherit; font-size:13px;
-    padding:9px 15px; border-radius:11px;
-    border:1px solid var(--line); background:rgba(255,255,255,.8);
-    color:var(--ink-2);
-    box-shadow:var(--shadow-s);
-    transition:all .15s;
-  }
-  .acts button:hover{ border-color:#d8d2c4; background:#fff; }
-  .acts button:disabled{ opacity:.42; cursor:not-allowed; box-shadow:none; }
-  .acts button:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
-  .acts .swap{ margin-left:auto; color:var(--accent-2); border-color:#cfe7e1; background:var(--accent-soft); }
-
-  .status{
-    margin:14px 2px 0;
-    min-height:21px;
-    font-size:13.5px; line-height:1.5; color:var(--muted);
-    transition:color .2s;
-  }
-  .status.warn{ color:var(--warn); }
-  .status.good{ color:var(--accent-2); font-weight:600; }
-  .status.hint{ color:#8a6a10; }
-  .status .vf{ font-size:.95em; }
-  .status .vf-bar{ height:1px; margin:.08em 0; }
-
-  .foot{
-    margin:16px 4px 0;
-    font-size:12px; line-height:1.7; color:#9aa1ab;
-  }
-  .foot kbd{
-    font:inherit; font-size:11px; padding:1px 5px;
-    border:1px solid var(--line); border-bottom-width:2px; border-radius:5px;
-    background:#fff; color:var(--ink-2);
-  }
-
-  /* ---------- 小程序推广 ---------- */
-  .promo{
-    display:flex; align-items:center; gap:16px;
-    margin-top:14px; padding:15px 18px;
-    border-radius:18px;
-    background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.68));
-    border:1px solid rgba(255,255,255,.9);
-    box-shadow:0 14px 30px -24px rgba(20,26,33,.6), 0 0 0 1px rgba(20,26,33,.04);
-    cursor:zoom-in;
-    transition:border-color .18s, box-shadow .18s;
-  }
-  .promo:hover{
-    border-color:rgba(15,118,110,.28);
-    box-shadow:0 18px 34px -24px rgba(15,118,110,.55), 0 0 0 1px rgba(15,118,110,.06);
-  }
-  .promo:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
-  .promo-qr{ flex:0 0 auto; }
-  .promo-qr img{
-    display:block; width:120px; height:120px;
-    border-radius:12px; background:#fff;
-    box-shadow:0 0 0 1px rgba(20,26,33,.07);
-    transition:transform .18s, box-shadow .18s;
-  }
-  .promo:hover .promo-qr img{
-    transform:translateY(-2px);
-    box-shadow:0 0 0 1px rgba(15,118,110,.4), 0 12px 22px -14px rgba(15,118,110,.7);
-  }
-  .promo-txt{ min-width:0; }
-  .promo-txt .kicker{
-    margin:0 0 4px; font-size:10.5px; letter-spacing:.2em;
-    color:var(--muted); font-weight:600;
-  }
-  .promo-txt h3{ margin:0 0 5px; font-size:17px; letter-spacing:-.01em; }
-  .promo-txt p{ margin:0; font-size:12.5px; line-height:1.7; color:var(--muted); }
-  .promo-txt p b{ color:var(--ink-2); font-weight:600; }
-  .promo-cta{
-    margin-left:auto; flex:0 0 auto;
-    display:inline-flex; align-items:center; gap:5px;
-    font-size:11.5px; color:var(--muted);
-    padding:7px 12px; border-radius:999px;
-    border:1px solid var(--line); background:rgba(255,255,255,.92);
-    transition:color .18s, border-color .18s;
-  }
-  .promo:hover .promo-cta{ color:var(--accent-2); border-color:#cfe7e1; }
-
-  .win-promo{
-    appearance:none; font:inherit; width:100%;
-    display:flex; align-items:center; gap:12px;
-    margin:0 0 14px; padding:10px 12px;
-    border-radius:12px; background:#f8f7f1;
-    border:1px solid #f0ece2;
-    text-align:left; cursor:zoom-in;
-    transition:border-color .18s, background .18s;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .win-promo:hover{ border-color:#dcd6c8; background:#fbfaf4; }
-  .win-promo:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
-  .win-promo img{
-    width:58px; height:58px; border-radius:9px;
-    display:block; flex:0 0 auto; background:#fff;
-    box-shadow:0 0 0 1px rgba(20,26,33,.07);
-  }
-  .win-promo .t{ min-width:0; }
-  .win-promo b{ display:block; font-size:13px; color:var(--ink); margin-bottom:2px; }
-  .win-promo .t span{ display:block; font-size:11.5px; color:var(--muted); line-height:1.5; }
-  .win-promo .go{
-    margin-left:auto; flex:0 0 auto; display:grid; place-items:center;
-    width:26px; height:26px; border-radius:8px;
-    color:#a8a294; background:rgba(255,255,255,.85);
-    border:1px solid #ece7dc;
-    transition:color .18s, border-color .18s;
-  }
-  .win-promo:hover .go{ color:var(--accent-2); border-color:#cfe7e1; }
-
-  .qr-box{
-    width:min(330px,92vw);
-    padding:24px 24px 20px;
-    border-radius:22px; background:#fff;
-    box-shadow:0 40px 80px -30px rgba(20,26,33,.6);
-    text-align:center;
-    animation:riseIn .3s cubic-bezier(.2,.9,.3,1.1) both;
-  }
-  .qr-box img{
-    width:100%; max-width:262px; height:auto;
-    display:block; margin:0 auto 14px;
-    border-radius:14px; background:#fff;
-    box-shadow:0 0 0 1px rgba(20,26,33,.08);
-  }
-  .qr-box h4{ margin:0 0 6px; font-size:16px; }
-  .qr-box p{ margin:0 0 16px; font-size:12.5px; line-height:1.75; color:var(--muted); }
-  .qr-box button{
-    appearance:none; cursor:pointer; font:inherit; font-size:13px;
-    padding:9px 22px; border-radius:10px;
-    border:1px solid var(--line); background:#fff; color:var(--ink-2);
-    transition:border-color .15s;
-  }
-  .qr-box button:hover{ border-color:#d8d2c4; }
-
-  /* ---------- 内容区（可见文本，服务用户与检索） ---------- */
-  .guide{
-    margin-top:24px; padding:24px 26px;
-    border-radius:20px;
-    background:rgba(255,255,255,.6);
-    border:1px solid var(--line-2);
-    box-shadow:var(--shadow-s);
-  }
-  .guide h2{ margin:0 0 10px; font-size:18px; letter-spacing:-.01em; }
-  .guide h3{ margin:22px 0 8px; font-size:14.5px; color:var(--ink-2); }
-  .guide p, .guide li{ font-size:13px; line-height:1.85; color:var(--ink-2); }
-  .guide p{ margin:8px 0; }
-  .guide ol, .guide ul{ margin:8px 0; padding-left:22px; }
-  .guide li{ margin:4px 0; }
-  .guide .example{
-    margin:10px 0; padding:11px 15px;
-    border-radius:11px; background:#f8f7f1;
-    font-size:13px; line-height:1.9; color:var(--ink-2);
-    font-variant-numeric:tabular-nums;
-  }
-  .guide details{
-    padding:11px 0; border-top:1px solid var(--line-2);
-  }
-  .guide summary{
-    cursor:pointer; font-size:13.5px; font-weight:600;
-    color:var(--ink); list-style:none;
-  }
-  .guide summary::-webkit-details-marker{ display:none; }
-  .guide summary::before{ content:"＋ "; color:var(--accent); }
-  .guide details[open] summary::before{ content:"－ "; }
-  .guide details p{ margin:9px 0 2px; }
-
-  /* ---------- 胜利层 ---------- */
-  .veil{
-    position:fixed; inset:0; z-index:60;
-    display:flex; align-items:center; justify-content:center;
-    padding:20px;
-    background:rgba(28,32,38,.28);
-    backdrop-filter:blur(6px);
-  }
-  .veil[hidden]{ display:none; }
-  .modal{
-    width:min(400px,100%);
-    max-height:86vh; overflow:auto;
-    padding:26px 24px 22px;
-    border-radius:22px;
-    background:linear-gradient(180deg,#ffffff,#fffdf6);
-    border:1px solid #fff;
-    box-shadow:0 40px 80px -30px rgba(20,26,33,.6);
-    text-align:center;
-    animation:riseIn .32s cubic-bezier(.2,.9,.3,1.1) both;
-  }
-  .modal .check{
-    width:52px; height:52px; margin:0 auto 12px;
-    display:grid; place-items:center;
-    border-radius:50%;
-    background:var(--accent-soft);
-    color:var(--accent-2);
-    box-shadow:inset 0 0 0 1px rgba(15,118,110,.18);
-  }
-  .modal h2{
-    margin:0 0 4px; font-size:22px; letter-spacing:-.01em;
-  }
-  .modal .sub{ margin:0 0 16px; font-size:13px; color:var(--muted); }
-  .modal .your{
-    margin:0 0 16px; padding:12px 14px;
-    border-radius:12px; background:#f8f7f1; border:1px dashed var(--line);
-    font-size:15px; color:var(--ink-2);
-    font-variant-numeric:tabular-nums;
-    word-break:break-word;
-  }
-  .modal .gains{
-    display:flex; justify-content:center; gap:16px; flex-wrap:wrap;
-    margin-bottom:18px; font-size:12.5px; color:var(--muted);
-    font-variant-numeric:tabular-nums;
-  }
-  .modal .gains b{ display:block; font-size:16px; color:var(--ink); margin-top:2px; }
-  .modal .primary{
-    appearance:none; cursor:pointer; font:inherit; font-size:14px; font-weight:600;
-    width:100%; padding:13px; border-radius:13px; border:0;
-    background:linear-gradient(180deg,var(--accent),var(--accent-2));
-    color:#fff; box-shadow:0 12px 24px -14px rgba(15,118,110,.9);
-    transition:transform .15s, box-shadow .15s;
-  }
-  .modal .primary:hover{ transform:translateY(-1px); box-shadow:0 16px 28px -14px rgba(15,118,110,.95); }
-  .modal details{ margin:0 0 16px; text-align:left; }
-  .modal summary{
-    cursor:pointer; font-size:12.5px; color:var(--muted);
-    padding:6px 0; list-style:none;
-  }
-  .modal summary::-webkit-details-marker{ display:none; }
-  .modal summary::before{ content:"＋ "; color:var(--accent); }
-  .modal details[open] summary::before{ content:"－ "; }
-  .modal ul{
-    margin:6px 0 0; padding:10px 12px;
-    list-style:none; border-radius:10px; background:#f8f7f1;
-    max-height:150px; overflow:auto;
-  }
-  .modal li{
-    font-size:12.5px; color:var(--ink-2); line-height:2;
-    border-bottom:1px solid #efeae0; font-variant-numeric:tabular-nums;
-  }
-  .modal li:last-child{ border-bottom:0; }
-
-  @keyframes riseIn{
-    from{ transform:translateY(18px) scale(.96); }
-    to{ transform:none; }
-  }
-
-  @media (max-width:600px){
-    body{ padding:22px 12px 32px; }
-    .table{ padding:18px 14px 16px; border-radius:22px; }
-    .cards{ gap:9px; }
-    .card{ height:124px; border-radius:14px; padding:8px 4px; }
-    .card .num{ font-size:34px; }
-    .card .num.frac{ font-size:24px; }
-    .card .expr{ font-size:10.5px; }
-    .ops{ gap:9px; margin-top:14px; }
-    .op{ height:50px; font-size:22px; border-radius:13px; }
-    .brand b{ font-size:26px; }
-    .brand-mark{ width:32px; height:32px; }
-    .pill{ padding:6px 9px; font-size:11px; }
-    .promo{ gap:13px; padding:13px 14px; border-radius:15px; }
-    .promo-qr img{ width:92px; height:92px; border-radius:10px; }
-    .promo-txt h3{ font-size:15.5px; }
-    .promo-txt p{ font-size:11.5px; }
-    .promo-cta{ display:none; }
-    .win-promo img{ width:52px; height:52px; }
-  }
-  @media (max-width:420px){
-    .cards{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .card{ height:112px; }
-    .card .num{ font-size:34px; }
-    .card .num.frac{ font-size:25px; }
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
-  }
-</style>
+  </script>
 </head>
 <body>
-<div class="app">
+  <a class="skip" href="#games">跳到游戏库</a>
 
-  <header class="hdr">
-    <h1 class="brand"><img class="brand-mark" src="assets/logo-icon.svg" alt="" width="36" height="36" decoding="async"><b>凑廿四</b><span>· 24点游戏</span></h1>
-    <div class="hstats">
-      <div class="pill"><span>第</span><b id="roundNo">1</b><span>题</span></div>
-      <div class="pill"><span>用时</span><b id="timeVal">00:00</b></div>
-      <div class="pill"><span>连击</span><b id="streakVal">0</b></div>
-      <div class="pill"><span>得分</span><b id="scoreVal">0</b></div>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./" aria-label="小游戏集合 首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">小游戏集合 <span>/ arcade</span></span>
+      </a>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深色模式">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"></path>
+          </svg>
+          <span class="lbl" id="themeLabel">深色</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
-  <div class="bar">
-    <div class="seg" id="diff">
-      <button type="button" data-d="easy">入门</button>
-      <button type="button" data-d="standard" class="on">标准</button>
-      <button type="button" data-d="hard">挑战</button>
-    </div>
-    <button type="button" class="ghost" id="sound" aria-pressed="true">
-      <span class="led"></span><span id="soundLabel">音效 开</span>
-    </button>
-  </div>
+    <section class="wrap hero">
+      <div class="hero-copy">
+        <p class="eyebrow">小游戏合集 · 免安装</p>
+        <h1>网页小游戏<br><em>打开就能玩</em></h1>
+        <p class="hero-sub">
+          24 点、2048、经典扫雷，心算、合并、推理，挑一张卡片立刻开局。
+        </p>
+        <ul class="hero-points">
+          <li>无需安装</li>
+          <li>无需注册</li>
+          <li>手机触屏适配</li>
+        </ul>
+      </div>
 
-  <section class="table">
-    <div class="cards" id="cards" role="group" aria-label="四张牌"></div>
-    <div class="ops" id="ops" role="group" aria-label="运算符"></div>
-    <div class="acts">
-      <button type="button" id="undo">撤销</button>
-      <button type="button" id="reset">重来</button>
-      <button type="button" id="hint">提示</button>
-      <button type="button" id="skip">换一题</button>
-      <button type="button" id="swap" class="swap" hidden>⇄ 交换顺序</button>
-    </div>
-    <p class="status" id="status" aria-live="polite">点两张牌，再选一个运算符</p>
-  </section>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 460 340" fill="none">
+          <defs>
+            <radialGradient id="heroHalo">
+              <stop offset="0" style="stop-color:var(--brand);stop-opacity:.2"></stop>
+              <stop offset=".62" style="stop-color:var(--brand);stop-opacity:.07"></stop>
+              <stop offset="1" style="stop-color:var(--brand);stop-opacity:0"></stop>
+            </radialGradient>
+          </defs>
+          <circle fill="url(#heroHalo)" cx="246" cy="156" r="158"></circle>
+          <g class="edge">
+            <path d="M70 84 L246 156"></path>
+            <path d="M186 40 L246 156"></path>
+            <path d="M330 64 L246 156"></path>
+            <path d="M410 158 L246 156"></path>
+            <path d="M246 156 L112 206"></path>
+            <path d="M246 156 L306 258"></path>
+            <path d="M112 206 L306 258"></path>
+            <path d="M306 258 L410 158"></path>
+            <path d="M330 64 L410 158"></path>
+            <path d="M186 40 L330 64"></path>
+            <path d="M306 258 L398 272"></path>
+            <path d="M410 158 L398 272"></path>
+            <path d="M112 206 L158 292"></path>
+            <path d="M158 292 L306 258"></path>
+            <path d="M70 84 L112 206"></path>
+          </g>
+          <g>
+            <circle class="node" cx="70" cy="84" r="6.5"></circle>
+            <circle class="node--alt" cx="186" cy="40" r="8.5"></circle>
+            <circle class="node" cx="330" cy="64" r="5.5"></circle>
+            <circle class="node--alt" cx="410" cy="158" r="7.5"></circle>
+            <circle class="node--warm" cx="246" cy="156" r="11"></circle>
+            <circle class="node" cx="112" cy="206" r="7"></circle>
+            <circle class="node" cx="306" cy="258" r="8"></circle>
+            <circle class="node--alt" cx="158" cy="292" r="4.5"></circle>
+            <circle class="node--warm" cx="398" cy="272" r="5.5"></circle>
+          </g>
+          <g class="speck">
+            <circle cx="146" cy="118" r="2.5"></circle>
+            <circle cx="352" cy="112" r="2"></circle>
+            <circle cx="204" cy="212" r="2"></circle>
+            <circle cx="272" cy="86" r="2.5"></circle>
+            <circle cx="86" cy="268" r="2"></circle>
+          </g>
+        </svg>
+      </div>
+    </section>
 
-  <section class="promo" id="promoCard" role="button" tabindex="0" aria-label="放大查看凑廿四小程序码">
-    <div class="promo-qr">
-      <img src="assets/miniprogram-qr.jpg" alt="凑廿四微信小程序码，微信扫一扫即可打开" width="120" height="120" loading="lazy" decoding="async">
-    </div>
-    <div class="promo-txt">
-      <p class="kicker">微信小程序</p>
-      <h3>凑廿四</h3>
-      <p><b>微信扫一扫</b>即可开局，无需下载。</p>
-    </div>
-    <span class="promo-cta" aria-hidden="true">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
-      放大
-    </span>
-  </section>
+    <section class="wrap browse" aria-label="筛选游戏">
+      <div class="browse-left">
+        <p class="browse-label" id="pillsLabel">按类型浏览</p>
+        <div class="pills" id="filters" role="group" aria-labelledby="pillsLabel"></div>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path>
+        </svg>
+        <input id="search" type="search" placeholder="搜索游戏名称或标签" aria-label="搜索游戏">
+      </label>
+    </section>
 
-  <section class="guide" aria-labelledby="guideTitle">
-    <h2 id="guideTitle">24 点游戏规则与玩法</h2>
-    <p>24 点是一款经典的心算益智游戏。系统发出四个 1 到 13 的数字，玩家用加、减、乘、除把它们合并，最终结果恰好等于 24 即获胜。本页所有牌面都经过程序验证，保证有解。</p>
-    <ol>
-      <li>从四个数字开始，每个数字在 1 到 13 之间。</li>
-      <li>选两张牌和一个运算符（+、−、× 或 ÷），合并成一张新牌。</li>
-      <li>每张牌必须且只能使用一次；减法与除法可用「交换顺序」调整先后。</li>
-      <li>当只剩一张牌且结果为 24 时即获胜。</li>
-    </ol>
+    <section class="wrap" id="games">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">游戏库</p>
+          <h2>挑一款开始 <span class="cnt" id="resultCount" aria-live="polite"></span></h2>
+        </div>
+      </div>
 
-    <h3>算 24 点的常用技巧</h3>
-    <ul>
-      <li>优先寻找 3×8、4×6、2×12 等能得到 24 的因数对。</li>
-      <li>若三个数已凑出 24，尝试把第四个数构造成 1 或 0。</li>
-      <li>当加减乘都走不通时，考虑用除法构造分数。</li>
-      <li>从 24 倒推：先想 24 能由哪两个数得到，再让剩余数字配合。</li>
-    </ul>
+      <div class="grid" id="gameGrid"></div>
 
-    <h3>经典难题：3 3 8 8 怎么算 24 点？</h3>
-    <div class="example">
-      8 ÷ (3 − 8 ÷ 3) = 24<br>
-      8 ÷ 3 = 8/3　·　3 − 8/3 = 1/3　·　8 ÷ 1/3 = 24
-    </div>
+      <div class="empty" id="emptyState" hidden>
+        <strong>没有找到匹配的游戏</strong>
+        <span>试试别的关键词，或切回「全部」。</span>
+      </div>
 
-    <h3>常见问题</h3>
-    <details>
-      <summary>24点游戏的规则是什么？</summary>
-      <p>从四个1到13的数字出发，每次选两张牌和一个加、减、乘或除运算符合并成一张新牌。每个数字必须且只能使用一次，最终剩下的数字恰好等于24即为胜利。</p>
-    </details>
-    <details>
-      <summary>算24点时出现分数结果算不算正确？</summary>
-      <p>算正确。24点允许中间结果为分数。例如牌面3、3、8、8的解法是8 ÷ (3 − 8 ÷ 3) = 24，其中8 ÷ 3就是分数。本站使用精确有理数运算，不会出现浮点误差。</p>
-    </details>
-    <details>
-      <summary>算24点有哪些常用技巧？</summary>
-      <p>优先寻找3×8、4×6、2×12等能得到24的因数对；若三个数已凑出24，可尝试把第四个数构造成1或0；当加减乘都走不通时，考虑用除法构造分数。</p>
-    </details>
-    <details>
-      <summary>3 3 8 8 怎么算24点？</summary>
-      <p>8 ÷ (3 − 8 ÷ 3) = 24。这是需要分数中间值的经典难题：先算8 ÷ 3 = 8/3，再算3 − 8/3 = 1/3，最后8 ÷ 1/3 = 24。</p>
-    </details>
-    <details>
-      <summary>入门、标准和挑战难度有什么区别？</summary>
-      <p>入门模式的数字范围是1到10；标准模式为1到13；挑战模式保证题目必须使用除法才能解出。所有模式发出的牌面都确保有解。</p>
-    </details>
-  </section>
+      <div class="soon">
+        <span class="soon-mark" aria-hidden="true">+</span>
+        <div>
+          <strong>更多游戏陆续加入</strong>
+          <p>新游戏会一个一个补进来。收藏这个页面，随时回来看看。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap faq" aria-labelledby="faqTitle">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">关于</p>
+          <h2 id="faqTitle">网页小游戏怎么玩</h2>
+        </div>
+      </div>
+
+      <p class="faq-lead">
+        这里收录 3 款可以直接在浏览器里玩的小游戏：24 点、2048 和扫雷。全部是纯静态页面，不用下载客户端，也不用注册账号，电脑、手机打开就能开局，成绩只留在你自己的浏览器里。
+      </p>
+
+      <div class="faq-grid">
+        <details class="faq-item" open>
+          <summary>这些小游戏需要下载或安装吗？</summary>
+          <p>不需要。整站是纯静态页面，点开链接立刻开局，不弹安装包、也不跳应用商店。手机浏览器、微信内置浏览器都能直接玩。</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>手机上能玩吗？操作方式是什么？</summary>
+          <p>可以。<a href="2048/index.html">2048 小游戏</a>支持手指滑动换方向，也留了方向键；<a href="minesweeper/index.html">扫雷</a>长按格子即可插旗，还可以切成「插旗」模式；<a href="24point/index.html">24 点游戏</a>直接点牌面和运算符，全程不用键盘。</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>三款游戏分别练什么？</summary>
+          <p>24 点练四则运算与心算，四个数字各用一次凑出 24；2048 练空间规划与合并时机；扫雷练逻辑推理，靠周围数字排除雷的位置。都是两三分钟一局的益智小品。</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>最高分和最佳成绩会保存吗？</summary>
+          <p>会，存在浏览器本地（localStorage），刷新或下次打开都还在。换设备、换浏览器或清空浏览数据后不会同步——这里没有账号体系，也不会上传你的对局记录。</p>
+        </details>
+      </div>
+    </section>
   </main>
 
-  <footer class="foot">
-    每张牌必须且只能使用一次，中间结果允许出现分数。
-    快捷键：<kbd>1</kbd>–<kbd>4</kbd> 选牌 · <kbd>+</kbd><kbd>-</kbd><kbd>*</kbd><kbd>/</kbd> 选运算符 · <kbd>U</kbd> 撤销 · <kbd>H</kbd> 提示 · <kbd>R</kbd> 重来。
+  <footer class="wrap foot">
+    <span class="foot-brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      小游戏集合
+    </span>
+    <span>纯静态页面 · 无账号 · 无追踪 · © 2026</span>
   </footer>
-</div>
 
-<div class="veil" id="veil" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="winTitle">
-    <div class="check" aria-hidden="true">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 7"/></svg>
-    </div>
-    <h2 id="winTitle">24 达成</h2>
-    <p class="sub" id="winSub">漂亮的一手</p>
-    <p class="your" id="winExpr"></p>
-    <div class="gains" id="winGains"></div>
-    <details id="winDetails">
-      <summary id="winSummary">本题全部解法</summary>
-      <ul id="winList"></ul>
-    </details>
-    <button type="button" class="win-promo" id="winPromo">
-      <img src="assets/miniprogram-qr.jpg" alt="" width="58" height="58" loading="lazy" decoding="async">
-      <div class="t">
-        <b>还想再来一局？</b>
-        <span>微信扫码，在「凑廿四」小程序里接着玩</span>
-      </div>
-      <span class="go" aria-hidden="true">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
-      </span>
-    </button>
-    <button type="button" class="primary" id="nextBtn">下一题</button>
-  </div>
-</div>
+  <script>
+    /* ============================================================
+       游戏清单 —— 新增游戏只需在下面追加一条配置
+       cat: 主分类，决定卡片配色（puzzle / number / classic）
+       ============================================================ */
+    const ICONS = {
+      // 交叠的三张牌 + 24
+      cards: '<svg viewBox="0 0 40 40" fill="none" aria-hidden="true">' +
+        '<rect x="8.5" y="9.5" width="20" height="26" rx="3.4" transform="rotate(-10 18.5 22.5)" stroke="currentColor" stroke-width="1.9" opacity=".42"/>' +
+        '<rect x="13" y="6" width="20.5" height="27" rx="3.4" stroke="currentColor" stroke-width="2.1"/>' +
+        '<text x="23.2" y="24" text-anchor="middle" font-size="12" font-weight="800" font-family="system-ui,-apple-system,sans-serif" fill="currentColor">24</text>' +
+        '</svg>',
+      // 四格数字方块，逐级提亮
+      tiles: '<svg viewBox="0 0 40 40" fill="none" aria-hidden="true">' +
+        '<rect x="5" y="5" width="13.5" height="13.5" rx="3.6" fill="currentColor" opacity=".2"/>' +
+        '<rect x="21.5" y="5" width="13.5" height="13.5" rx="3.6" fill="currentColor" opacity=".42"/>' +
+        '<rect x="5" y="21.5" width="13.5" height="13.5" rx="3.6" fill="currentColor" opacity=".68"/>' +
+        '<rect x="21.5" y="21.5" width="13.5" height="13.5" rx="3.6" fill="currentColor"/>' +
+        '</svg>',
+      // 网格 + 地雷
+      mine: '<svg viewBox="0 0 40 40" fill="none" aria-hidden="true">' +
+        '<rect x="5.5" y="5.5" width="29" height="29" rx="4.5" stroke="currentColor" stroke-width="1.7" opacity=".3"/>' +
+        '<path d="M15 5.5v29M25 5.5v29M5.5 15h29M5.5 25h29" stroke="currentColor" stroke-width="1.3" opacity=".13"/>' +
+        '<path d="M16.2 12.5v15.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>' +
+        '<path d="M18.4 13.2h8.4l-2.5 3.3 2.5 3.3h-8.4z" fill="currentColor"/>' +
+        '<path d="M11.5 29.4h9.4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>' +
+        '</svg>'
+    };
 
-<div class="veil" id="qrVeil" hidden>
-  <div class="qr-box" role="dialog" aria-modal="true" aria-label="凑廿四 小程序码">
-    <img src="assets/miniprogram-qr.jpg" alt="凑廿四微信小程序码，放大后可用微信扫一扫识别" width="262" height="262" loading="lazy" decoding="async">
-    <h4>凑廿四 · 微信小程序</h4>
-    <p id="qrHint">用微信「扫一扫」识别小程序码</p>
-    <button type="button" id="qrClose">关闭</button>
-  </div>
-</div>
-
-<script>
-/* =========================================================
-   0. SEO：部署到 http(s) 后自动补全 canonical 与分享图的绝对 URL
-      本地 file:// 打开时跳过，不影响离线试玩
-   ========================================================= */
-(function () {
-  if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
-  var pageUrl = location.href.split('#')[0];
-  var imgUrl = new URL('assets/miniprogram-qr.jpg', pageUrl).href;
-
-  function setMeta(attr, key, value) {
-    var node = document.querySelector('meta[' + attr + '="' + key + '"]');
-    if (!node) {
-      node = document.createElement('meta');
-      node.setAttribute(attr, key);
-      document.head.appendChild(node);
-    }
-    node.setAttribute('content', value);
-  }
-  setMeta('property', 'og:url', pageUrl);
-  setMeta('property', 'og:image', imgUrl);
-  setMeta('name', 'twitter:image', imgUrl);
-
-  var canonical = document.createElement('link');
-  canonical.rel = 'canonical';
-  canonical.href = pageUrl;
-  document.head.appendChild(canonical);
-})();
-
-/* =========================================================
-   1. 有理数运算：全程分数，避免浮点误差
-   ========================================================= */
-const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { const t = a % b; a = b; b = t; } return a || 1; };
-function fr(n, d = 1) {
-  if (d === 0) return null;
-  if (d < 0) { n = -n; d = -d; }
-  const g = gcd(n, d);
-  return { n: n / g, d: d / g };
-}
-const fAdd = (a, b) => fr(a.n * b.d + b.n * a.d, a.d * b.d);
-const fSub = (a, b) => fr(a.n * b.d - b.n * a.d, a.d * b.d);
-const fMul = (a, b) => fr(a.n * b.n, a.d * b.d);
-const fDiv = (a, b) => (b.n === 0 ? null : fr(a.n * b.d, a.d * b.n));
-const fEq  = (a, b) => a.n === b.n && a.d === b.d;
-const fStr = a => (a.d === 1 ? String(a.n) : a.n + '/' + a.d);
-/** 竖式分数：分子在上、分数线居中、分母在下；整数原样返回 */
-function fHtml(a) {
-  if (a.d === 1) return String(a.n);
-  const sign = a.n < 0 ? '<span class="vf-sign">−</span>' : '';
-  return '<span class="vf">' + sign +
-    '<span class="vf-col"><span class="vf-n">' + Math.abs(a.n) + '</span>' +
-    '<span class="vf-bar"></span><span class="vf-d">' + a.d + '</span></span></span>';
-}
-const F24  = fr(24);
-
-const OPS = {
-  '+': { sym: '+', prec: 1, comm: true,  fn: fAdd },
-  '-': { sym: '−', prec: 1, comm: false, fn: fSub },
-  '*': { sym: '×', prec: 2, comm: true,  fn: fMul },
-  '/': { sym: '÷', prec: 2, comm: false, fn: fDiv }
-};
-const OPKEYS = ['+', '-', '*', '/'];
-
-/* =========================================================
-   2. 求解器
-   项（term）= { f: 数值, node: {text, prec}, tree }
-   tree 用于回溯"第一步该动哪两张牌"
-   ========================================================= */
-function buildTerm(a, b, op, canonical) {
-  const info = OPS[op];
-  const r = info.fn(a.f, b.f);
-  if (!r) return null;
-  let A = a, B = b;
-  if (canonical && info.comm && A.node.text > B.node.text) { A = b; B = a; }
-  const p = info.prec;
-  const lt = A.node.prec < p ? '(' + A.node.text + ')' : A.node.text;
-  const needR = info.comm ? B.node.prec < p : B.node.prec <= p;
-  const rt = needR ? '(' + B.node.text + ')' : B.node.text;
-  return {
-    f: r,
-    node: { text: lt + ' ' + info.sym + ' ' + rt, prec: p },
-    tree: { type: 'op', op: op, left: A.tree, right: B.tree }
-  };
-}
-
-/** 返回所有不同解法（按表达式去重），元素为 { text, tree } */
-function solveAll(cards, opKeys, limit) {
-  opKeys = opKeys || OPKEYS;
-  limit = limit || 240;
-  const out = [];
-  const seen = new Set();
-  const start = cards.map(c => ({
-    f: c.f,
-    node: { text: fStr(c.f), prec: 3 },
-    tree: { type: 'leaf', cardId: c.id }
-  }));
-
-  const walk = (list) => {
-    if (out.length >= limit) return;
-    if (list.length === 1) {
-      if (fEq(list[0].f, F24)) {
-        const t = list[0].node.text;
-        if (!seen.has(t)) { seen.add(t); out.push({ text: t, tree: list[0].tree }); }
+    const games = [
+      {
+        title: "凑廿四",
+        cat: "puzzle",
+        kicker: "益智 · 四则运算",
+        desc: "四张牌用加减乘除凑出 24。带分步提示与撤销，中间结果允许出现分数。",
+        href: "24point/index.html",
+        tags: ["益智", "数字"],
+        badge: "卡住有提示",
+        icon: ICONS.cards
+      },
+      {
+        title: "2048",
+        cat: "number",
+        kicker: "数字 · 滑动合并",
+        desc: "滑动方块，相同数字相撞就合并翻倍。带撤销与最高分记录，手机可直接滑。",
+        href: "2048/index.html",
+        tags: ["数字", "益智"],
+        badge: "可撤销",
+        icon: ICONS.tiles
+      },
+      {
+        title: "经典扫雷",
+        cat: "classic",
+        kicker: "经典 · 逻辑推理",
+        desc: "看数字推理，找出全部地雷。三档难度，第一下保证不踩雷，长按可插旗。",
+        href: "minesweeper/index.html",
+        tags: ["经典", "益智"],
+        badge: "三档难度",
+        icon: ICONS.mine
       }
-      return;
+    ];
+
+    /* ---------- theme toggle ---------- */
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+    const MOON = '<path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"></path>';
+    const SUN = '<circle cx="12" cy="12" r="4.2"></circle>' +
+      '<path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"></path>';
+
+    function paintTheme(theme) {
+      const dark = theme === "dark";
+      themeIcon.innerHTML = dark ? SUN : MOON;
+      themeLabel.textContent = dark ? "浅色" : "深色";
+      themeToggle.setAttribute("aria-label", dark ? "切换浅色模式" : "切换深色模式");
+      if (metaTheme) metaTheme.setAttribute("content", dark ? "#0b0f1a" : "#f6f8fb");
     }
-    for (let i = 0; i < list.length; i++) {
-      for (let j = i + 1; j < list.length; j++) {
-        const rest = [];
-        for (let k = 0; k < list.length; k++) if (k !== i && k !== j) rest.push(list[k]);
-        for (let oi = 0; oi < opKeys.length; oi++) {
-          const op = opKeys[oi];
-          const pairs = OPS[op].comm ? [[i, j]] : [[i, j], [j, i]];
-          for (let pi = 0; pi < pairs.length; pi++) {
-            const t = buildTerm(list[pairs[pi][0]], list[pairs[pi][1]], op, true);
-            if (!t) continue;
-            rest.push(t);
-            walk(rest);
-            rest.pop();
-          }
-        }
-      }
-    }
-  };
 
-  walk(start);
-  return out;
-}
+    paintTheme(root.dataset.theme || "light");
 
-/** 从解树里找出最早可执行的一步（两张原始牌 + 运算符） */
-function firstMove(tree) {
-  if (!tree || tree.type !== 'op') return null;
-  if (tree.left.type === 'leaf' && tree.right.type === 'leaf') {
-    return { a: tree.left.cardId, b: tree.right.cardId, op: tree.op };
-  }
-  if (tree.left.type === 'op') {
-    const m = firstMove(tree.left);
-    if (m) return m;
-  }
-  return firstMove(tree.right);
-}
-
-/* =========================================================
-   3. 出题：只发有解的牌面
-   ========================================================= */
-function randInt(n) { return 1 + Math.floor(Math.random() * n); }
-
-function makeNumbers(mode) {
-  const max = mode === 'easy' ? 10 : 13;
-  let fallback = null;
-  for (let attempt = 0; attempt < 1200; attempt++) {
-    const nums = [randInt(max), randInt(max), randInt(max), randInt(max)];
-    const cards = nums.map((n, i) => ({ id: i, f: fr(n) }));
-    const all = solveAll(cards);
-    if (!all.length) continue;
-
-    if (mode === 'hard') {
-      const basic = solveAll(cards, ['+', '-', '*']);
-      if (basic.length === 0) return nums;   // 必须用到除法
-      if (!fallback) fallback = nums;
-      continue;
-    }
-    return nums;
-  }
-  return fallback || [3, 3, 8, 8];
-}
-
-/* =========================================================
-   4. 状态
-   ========================================================= */
-const SUITS = ['\u2660', '\u2665', '\u2666', '\u2663'];
-const LS = {
-  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-};
-
-let idSeq = 1;
-const newId = () => 'c' + (idSeq++);
-
-const G = {
-  cards: [],
-  initial: [],
-  sel: [],
-  op: null,
-  history: [],
-  hintCards: [],
-  hints: 0,
-  solutions: [],
-  round: 1,
-  score: 0,
-  streak: 0,
-  best: 0,
-  solved: false,
-  elapsed: 0,
-  startTs: 0,
-  timerId: null,
-  difficulty: 'standard',
-  sound: true,
-  fxDeal: false,
-  fxPop: null,
-  lastNums: null
-};
-
-const el = {};
-
-/* ---------- 音效 ---------- */
-let audioCtx = null;
-function beep(freq, dur, type, vol) {
-  if (!G.sound) return;
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    audioCtx = audioCtx || new AC();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = type || 'sine';
-    osc.frequency.value = freq;
-    gain.gain.value = vol == null ? 0.045 : vol;
-    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + (dur || 0.08));
-    osc.connect(gain); gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + (dur || 0.08));
-  } catch (e) { /* 音频不可用时静默 */ }
-}
-function fanfare() {
-  if (!G.sound) return;
-  [[523.25, 0], [659.25, 90], [783.99, 180], [1046.5, 280]].forEach(function (p) {
-    setTimeout(function () { beep(p[0], 0.22, 'sine', 0.055); }, p[1]);
-  });
-}
-
-/* ---------- 工具 ---------- */
-const byId = id => G.cards.find(c => c.id === id) || null;
-const fmtTime = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
-
-function snapshot() {
-  return {
-    cards: G.cards.map(c => ({ id: c.id, f: { n: c.f.n, d: c.f.d }, node: { text: c.node.text, prec: c.node.prec }, merged: c.merged, suit: c.suit })),
-    sel: G.sel.slice(),
-    op: G.op
-  };
-}
-
-function status(msg, tone, html) {
-  if (html) el.status.innerHTML = msg;
-  else el.status.textContent = msg;
-  el.status.className = 'status' + (tone ? ' ' + tone : '');
-}
-const statusHtml = (msg, tone) => status(msg, tone, true);
-
-function idleStatus() {
-  if (G.solved) return;
-  if (G.sel.length === 0) status('点两张牌，再选一个运算符', '');
-  else if (G.sel.length === 1) status('再选一张牌', '');
-  else {
-    const a = byId(G.sel[0]), b = byId(G.sel[1]);
-    if (G.op && a && b) {
-      const t = buildTerm(a, b, G.op, false);
-      statusHtml(t ? (fHtml(a.f) + ' ' + OPS[G.op].sym + ' ' + fHtml(b.f) + ' = ' + fHtml(t.f)) : '不能除以 0', t ? '' : 'warn');
-    } else {
-      status('选一个运算符', '');
-    }
-  }
-}
-
-/* =========================================================
-   5. 渲染
-   ========================================================= */
-function render() {
-  /* 牌 */
-  el.cards.innerHTML = '';
-  G.cards.forEach((c, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'card';
-    b.dataset.id = c.id;
-    if (c.merged) b.classList.add('merged');
-    if (G.sel.indexOf(c.id) >= 0) b.classList.add('sel');
-    if (G.hintCards.indexOf(c.id) >= 0) b.classList.add('hint');
-    if (G.fxDeal) {
-      b.classList.add('deal');
-      b.style.animationDelay = (i * 55) + 'ms';
-    }
-    if (G.fxPop && G.fxPop === c.id) b.classList.add('pop');
-
-    const val = fStr(c.f);
-    b.setAttribute('aria-label', '牌面 ' + val + (G.sel.indexOf(c.id) >= 0 ? '，已选中' : ''));
-
-    let html = '';
-    if (!c.merged && c.suit) {
-      const red = c.suit === '\u2665' || c.suit === '\u2666';
-      html += '<span class="suit' + (red ? ' red' : '') + '">' + c.suit + '</span>';
-    }
-    html += '<span class="num' + (c.f.d !== 1 ? ' frac' : '') + '">' + fHtml(c.f) + '</span>';
-    html += '<span class="expr">' + (c.merged ? esc(c.node.text) : '') + '</span>';
-    b.innerHTML = html;
-    el.cards.appendChild(b);
-  });
-
-  /* 运算符 */
-  OPKEYS.forEach(op => {
-    const btn = el.ops.querySelector('[data-op="' + op + '"]');
-    if (!btn) return;
-    btn.classList.toggle('on', G.op === op);
-  });
-
-  /* 交换按钮 */
-  const canSwap = G.sel.length === 2;
-  el.swap.hidden = !canSwap;
-  el.undo.disabled = G.history.length === 0;
-
-  G.fxDeal = false;
-  G.fxPop = null;
-}
-
-function esc(s) {
-  return String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-}
-
-/* =========================================================
-   6. 计时
-   ========================================================= */
-function tick() {
-  if (G.solved) return;
-  G.elapsed = Math.floor((Date.now() - G.startTs) / 1000);
-  el.timeVal.textContent = fmtTime(G.elapsed);
-}
-function startTimer() {
-  clearInterval(G.timerId);
-  G.startTs = Date.now();
-  G.elapsed = 0;
-  el.timeVal.textContent = '00:00';
-  G.timerId = setInterval(tick, 250);
-}
-
-/* =========================================================
-   7. 发牌
-   ========================================================= */
-function deal() {
-  clearInterval(G.timerId);
-  G.solved = false;
-  G.sel = [];
-  G.op = null;
-  G.history = [];
-  G.hintCards = [];
-  G.hints = 0;
-  G.fxDeal = true;
-  G.fxPop = null;
-
-  let nums = null;
-  for (let i = 0; i < 24; i++) {
-    nums = makeNumbers(G.difficulty);
-    if (!G.lastNums || nums.join(',') !== G.lastNums.join(',')) break;
-  }
-  G.lastNums = nums.slice();
-
-  const suitPool = [SUITS[0], SUITS[1], SUITS[2], SUITS[3]];
-  G.cards = nums.map((n, i) => ({
-    id: newId(),
-    f: fr(n),
-    node: { text: String(n), prec: 3 },
-    merged: false,
-    suit: suitPool[i]
-  }));
-
-  G.initial = snapshot();
-  G.solutions = solveAll(G.cards).map(s => s.text);
-
-  el.roundNo.textContent = String(G.round);
-  render();
-  idleStatus();
-  startTimer();
-}
-
-/* =========================================================
-   8. 交互
-   ========================================================= */
-function onCard(id) {
-  if (G.solved) return;
-  const at = G.sel.indexOf(id);
-
-  if (at >= 0) {                       // 取消选中
-    G.sel.splice(at, 1);
-    G.hintCards = [];
-    render(); idleStatus(); return;
-  }
-
-  if (G.sel.length >= 2) {             // 已选两张，重新开始
-    G.sel = [id];
-  } else {
-    G.sel.push(id);
-  }
-  G.hintCards = [];
-  beep(540, 0.06, 'sine', 0.035);
-  render();
-
-  if (G.sel.length === 2 && G.op) doCombine();
-  else idleStatus();
-}
-
-function onOp(op) {
-  if (G.solved) return;
-  if (G.sel.length === 2) {
-    G.op = op;
-    render();
-    doCombine();
-    return;
-  }
-  G.op = (G.op === op) ? null : op;
-  render(); idleStatus();
-}
-
-function doCombine() {
-  if (G.solved || G.sel.length !== 2 || !G.op) return;
-  const a = byId(G.sel[0]);
-  const b = byId(G.sel[1]);
-  if (!a || !b) return;
-
-  const t = buildTerm(a, b, G.op, false);
-  if (!t) {
-    status('不能除以 0，换一个运算符', 'warn');
-    beep(190, 0.14, 'triangle', 0.05);
-    G.op = null;
-    render();
-    return;
-  }
-
-  G.history.push(snapshot());
-  if (G.history.length > 60) G.history.shift();
-
-  const ia = G.cards.indexOf(a);
-  const ib = G.cards.indexOf(b);
-  const at = Math.min(ia, ib);
-
-  const nc = { id: newId(), f: t.f, node: { text: t.node.text, prec: t.node.prec }, merged: true, suit: '' };
-  G.cards = G.cards.filter(c => c !== a && c !== b);
-  G.cards.splice(Math.min(at, G.cards.length), 0, nc);
-
-  G.sel = [];
-  G.op = null;
-  G.hintCards = [];
-  G.fxPop = nc.id;
-
-  beep(700, 0.09, 'sine', 0.045);
-  render();
-  afterMove();
-}
-
-function afterMove() {
-  if (G.cards.length === 1) {
-    if (fEq(G.cards[0].f, F24)) win();
-    else statusHtml('结果是 ' + fHtml(G.cards[0].f) + '，差一点。撤销一步再试。', 'warn');
-    return;
-  }
-  if (solveAll(G.cards).length === 0) {
-    status('这个局面已经凑不出 24 了，撤销一步吧。', 'warn');
-  } else {
-    status(G.cards.length === 2 ? '只剩两张牌了，一步定胜负' : '还剩 ' + G.cards.length + ' 张牌', '');
-  }
-}
-
-function undo() {
-  if (G.solved) return;
-  const h = G.history.pop();
-  if (!h) return;
-  G.cards = h.cards;
-  G.sel = h.sel;
-  G.op = null;            // 保留选中的两张牌，但清掉运算符，避免下一次点击被"静默合并"
-  G.hintCards = [];
-  beep(420, 0.07, 'sine', 0.035);
-  render(); idleStatus();
-}
-
-function resetRound() {
-  if (G.solved) return;
-  G.cards = G.initial.cards.map(c => ({ id: c.id, f: { n: c.f.n, d: c.f.d }, node: { text: c.node.text, prec: c.node.prec }, merged: c.merged, suit: c.suit }));
-  G.sel = [];
-  G.op = null;
-  G.history = [];
-  G.hintCards = [];
-  G.fxDeal = true;
-  render();
-  status('已回到最初的四个数', '');
-  startTimer();
-}
-
-function hint() {
-  if (G.solved) return;
-  const sols = solveAll(G.cards);
-  if (!sols.length) {
-    status('当前局面已无解，建议撤销一步。', 'warn');
-    return;
-  }
-  const mv = firstMove(sols[0].tree);
-  if (!mv) return;
-
-  G.hints = Math.min(G.hints + 1, 3);
-  const a = byId(mv.a), b = byId(mv.b);
-
-  if (G.hints === 1 && a && b) {
-    G.hintCards = [mv.a, mv.b];
-    status('提示：先把高亮的这两张牌合并。', 'hint');
-  } else if (G.hints === 2 && a && b) {
-    G.hintCards = [mv.a, mv.b];
-    statusHtml('提示：试试 ' + fHtml(a.f) + ' ' + OPS[mv.op].sym + ' ' + fHtml(b.f) + ' = ' + fHtml(OPS[mv.op].fn(a.f, b.f)) + '。', 'hint');
-  } else {
-    G.hintCards = [];
-    status('完整思路：' + sols[0].text + ' = 24', 'hint');
-  }
-  beep(880, 0.07, 'sine', 0.035);
-  render();
-}
-
-function swapSelection() {
-  if (G.sel.length !== 2) return;
-  G.sel.reverse();
-  render(); idleStatus();
-}
-
-/* ---------- 小程序码放大 ---------- */
-let qrFrom = null;
-function openQr(ev) {
-  qrFrom = (ev && ev.currentTarget) ? ev.currentTarget : null;
-  el.qrVeil.hidden = false;
-  el.qrClose.focus();
-}
-function closeQr() {
-  el.qrVeil.hidden = true;
-  if (qrFrom && qrFrom.focus) qrFrom.focus();
-  qrFrom = null;
-}
-
-/* =========================================================
-   9. 胜利
-   ========================================================= */
-function win() {
-  clearInterval(G.timerId);
-  G.elapsed = Math.max(1, Math.floor((Date.now() - G.startTs) / 1000));
-  el.timeVal.textContent = fmtTime(G.elapsed);
-  G.solved = true;
-  G.streak += 1;
-
-  const timeSec = G.elapsed;
-  const penalty = Math.min(60, G.hints * 20);
-  const pts = Math.max(30, Math.round(130 - timeSec * 1.2) + (G.streak - 1) * 15 - penalty);
-  G.score += pts;
-  if (G.score > G.best) { G.best = G.score; LS.set('g24.best', String(G.best)); }
-
-  el.scoreVal.textContent = String(G.score);
-  el.streakVal.textContent = String(G.streak);
-
-  const expr = G.cards[0].node.text;
-  el.winExpr.innerHTML = '<b>' + esc(expr) + ' = 24</b>';
-  el.winSub.textContent = G.streak >= 3
-    ? '连击 ×' + G.streak + '，状态正好'
-    : (G.hints ? '借助提示完成了这一局' : '一次算对，干净利落');
-
-  el.winGains.innerHTML =
-    '<div>本局<b>+' + pts + '</b></div>' +
-    '<div>用时<b>' + fmtTime(G.elapsed) + '</b></div>' +
-    '<div>累计<b>' + G.score + '</b></div>' +
-    (G.best > 0 ? '<div>最高<b>' + G.best + '</b></div>' : '');
-
-  const list = el.winList;
-  const summary = el.winSummary;
-  list.innerHTML = '';
-  if (G.solutions.length) {
-    summary.textContent = '参考解法 · 共 ' + G.solutions.length + ' 条表达式';
-    el.winDetails.hidden = false;
-    el.winDetails.open = false;
-    G.solutions.slice(0, 10).forEach(s => {
-      const li = document.createElement('li');
-      li.textContent = s + ' = 24';
-      list.appendChild(li);
+    themeToggle.addEventListener("click", function () {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      try { localStorage.setItem("gamehub.theme", next); } catch (e) {}
+      paintTheme(next);
     });
-  } else {
-    el.winDetails.hidden = true;
-  }
 
-  status('24 达成：' + expr + ' = 24', 'good');
-  el.veil.hidden = false;
-  el.nextBtn.focus();
-  fanfare();
-}
+    /* ---------- filters + grid ---------- */
+    const grid = document.getElementById("gameGrid");
+    const filters = document.getElementById("filters");
+    const search = document.getElementById("search");
+    const resultCount = document.getElementById("resultCount");
+    const emptyState = document.getElementById("emptyState");
 
-function nextRound() {
-  el.veil.hidden = true;
-  G.round += 1;
-  deal();
-}
+    const CAT_DOT = {
+      "益智": ["--c-puzzle", "--c-puzzle-bright"],
+      "数字": ["--c-number", "--c-number-bright"],
+      "经典": ["--c-classic", "--c-classic-bright"]
+    };
 
-/* =========================================================
-   10. 设置
-   ========================================================= */
-function setDifficulty(d) {
-  G.difficulty = d;
-  Array.prototype.forEach.call(el.diff.querySelectorAll('button'), b => {
-    b.classList.toggle('on', b.dataset.d === d);
-  });
-  LS.set('g24.diff', d);
-  G.streak = 0;
-  G.score = 0;
-  G.round = 1;
-  el.scoreVal.textContent = '0';
-  el.streakVal.textContent = '0';
-  deal();
-}
+    let activeCategory = "全部";
 
-function setSound(on) {
-  G.sound = on;
-  el.sound.classList.toggle('off', !on);
-  el.sound.setAttribute('aria-pressed', on ? 'true' : 'false');
-  el.soundLabel.textContent = on ? '音效 开' : '音效 关';
-  LS.set('g24.sound', on ? '1' : '0');
-  if (on) beep(660, 0.08, 'sine', 0.04);
-}
+    function renderFilters() {
+      const categories = ["全部"];
+      games.forEach(function (game) {
+        game.tags.forEach(function (tag) {
+          if (categories.indexOf(tag) === -1) categories.push(tag);
+        });
+      });
 
-/* =========================================================
-   11. 初始化
-   ========================================================= */
-function init() {
-  el.cards = document.getElementById('cards');
-  el.ops = document.getElementById('ops');
-  el.status = document.getElementById('status');
-  el.undo = document.getElementById('undo');
-  el.reset = document.getElementById('reset');
-  el.hint = document.getElementById('hint');
-  el.skip = document.getElementById('skip');
-  el.swap = document.getElementById('swap');
-  el.timeVal = document.getElementById('timeVal');
-  el.roundNo = document.getElementById('roundNo');
-  el.scoreVal = document.getElementById('scoreVal');
-  el.streakVal = document.getElementById('streakVal');
-  el.diff = document.getElementById('diff');
-  el.sound = document.getElementById('sound');
-  el.soundLabel = document.getElementById('soundLabel');
-  el.veil = document.getElementById('veil');
-  el.winExpr = document.getElementById('winExpr');
-  el.winSub = document.getElementById('winSub');
-  el.winGains = document.getElementById('winGains');
-  el.winList = document.getElementById('winList');
-  el.winSummary = document.getElementById('winSummary');
-  el.winDetails = document.getElementById('winDetails');
-  el.nextBtn = document.getElementById('nextBtn');
-  el.qrBtn = document.getElementById('promoCard');
-  el.winPromo = document.getElementById('winPromo');
-  el.qrVeil = document.getElementById('qrVeil');
-  el.qrClose = document.getElementById('qrClose');
-  el.qrHint = document.getElementById('qrHint');
-
-  /* 运算符按钮 */
-  el.ops.innerHTML = '';
-  OPKEYS.forEach(op => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'op';
-    b.dataset.op = op;
-    b.textContent = OPS[op].sym;
-    b.setAttribute('aria-label', '运算符 ' + OPS[op].sym);
-    el.ops.appendChild(b);
-  });
-
-  /* 事件委托 */
-  el.cards.addEventListener('click', e => {
-    const card = e.target.closest('.card');
-    if (card) onCard(card.dataset.id);
-  });
-  el.ops.addEventListener('click', e => {
-    const btn = e.target.closest('.op');
-    if (btn) onOp(btn.dataset.op);
-  });
-  el.undo.addEventListener('click', undo);
-  el.reset.addEventListener('click', resetRound);
-  el.hint.addEventListener('click', hint);
-  el.skip.addEventListener('click', () => { G.streak = 0; el.streakVal.textContent = '0'; G.round += 1; deal(); });
-  el.swap.addEventListener('click', swapSelection);
-  el.nextBtn.addEventListener('click', nextRound);
-  el.qrBtn.addEventListener('click', openQr);
-  el.qrBtn.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openQr(); }
-  });
-  el.winPromo.addEventListener('click', openQr);
-  el.qrClose.addEventListener('click', closeQr);
-  el.qrVeil.addEventListener('click', e => { if (e.target === el.qrVeil) closeQr(); });
-  el.diff.addEventListener('click', e => {
-    const b = e.target.closest('button');
-    if (b && b.dataset.d !== G.difficulty) setDifficulty(b.dataset.d);
-  });
-  el.sound.addEventListener('click', () => setSound(!G.sound));
-
-  /* 键盘 */
-  document.addEventListener('keydown', e => {
-    const tag = (e.target && e.target.tagName) || '';
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-    const k = e.key;
-
-    if (!el.qrVeil.hidden) {                 // 小程序码层打开时，只响应 Esc
-      if (k === 'Escape') { closeQr(); e.preventDefault(); }
-      return;
+      filters.innerHTML = "";
+      categories.forEach(function (category) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "pill";
+        button.textContent = category;
+        const dotVars = CAT_DOT[category];
+        if (dotVars) {
+          button.style.setProperty("--dot", "var(" + dotVars[0] + ")");
+          button.style.setProperty("--dot-bright", "var(" + dotVars[1] + ")");
+        }
+        button.setAttribute("aria-pressed", String(category === activeCategory));
+        button.addEventListener("click", function () {
+          activeCategory = category;
+          renderFilters();
+          renderGames();
+        });
+        filters.appendChild(button);
+      });
     }
 
-    if (k >= '1' && k <= '4') {
-      const c = G.cards[Number(k) - 1];
-      if (c) { onCard(c.id); e.preventDefault(); }
-      return;
+    function renderGames() {
+      const query = search.value.trim().toLowerCase();
+      const visible = games.filter(function (game) {
+        const matchesCategory = activeCategory === "全部" || game.tags.indexOf(activeCategory) !== -1;
+        const haystack = [game.title, game.kicker, game.desc].concat(game.tags).join(" ").toLowerCase();
+        return matchesCategory && haystack.indexOf(query) !== -1;
+      });
+
+      grid.innerHTML = visible.map(function (game) {
+        return (
+          '<a class="gcard" href="' + game.href + '" data-c="' + game.cat + '">' +
+            '<div class="thumb">' +
+              '<span class="badge">' + game.badge + "</span>" +
+              '<span class="thumb-ic">' + game.icon + "</span>" +
+            "</div>" +
+            '<div class="gbody">' +
+              '<p class="kicker">' + game.kicker + "</p>" +
+              "<h3>" + game.title + "</h3>" +
+              '<p class="gdesc">' + game.desc + "</p>" +
+              '<div class="gfoot">' +
+                '<span class="cat"><i></i><span>' + game.tags[0] + "</span></span>" +
+                '<span class="play">' +
+                  '<svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.6v8.8a.7.7 0 0 0 1.06.6l7-4.4a.7.7 0 0 0 0-1.2l-7-4.4A.7.7 0 0 0 3 1.6z"/></svg>' +
+                  "开玩" +
+                "</span>" +
+              "</div>" +
+            "</div>" +
+          "</a>"
+        );
+      }).join("");
+
+      resultCount.textContent = "共 " + visible.length + " 款游戏";
+      emptyState.hidden = visible.length > 0;
+      grid.hidden = visible.length === 0;
     }
-    if (k === '+') { onOp('+'); e.preventDefault(); return; }
-    if (k === '-') { onOp('-'); e.preventDefault(); return; }
-    if (k === '*' || k === 'x' || k === 'X') { onOp('*'); e.preventDefault(); return; }
-    if (k === '/') { onOp('/'); e.preventDefault(); return; }
-    if (k.toLowerCase() === 'u') { undo(); return; }
-    if (k.toLowerCase() === 'r') { resetRound(); return; }
-    if (k.toLowerCase() === 'h') { hint(); return; }
-    if (k === 'Escape') { G.sel = []; G.op = null; G.hintCards = []; render(); idleStatus(); return; }
-    if (k === 'Enter' || k === ' ') {
-      if (G.solved) { e.preventDefault(); nextRound(); }
-    }
-  });
 
-  /* 读取偏好 */
-  const ua = navigator.userAgent || '';
-  const inWx = /MicroMessenger/i.test(ua);
-  const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
-  el.qrHint.textContent = inWx
-    ? '长按图片即可识别，进入「凑廿四」'
-    : (mobile ? '截图后，在微信「扫一扫」→ 相册 中识别' : '打开手机微信「扫一扫」，扫描屏幕上的二维码');
-
-  G.sound = LS.get('g24.sound', '1') === '1';
-  setSound(G.sound);
-  const d = LS.get('g24.diff', 'standard');
-  G.difficulty = ['easy', 'standard', 'hard'].indexOf(d) >= 0 ? d : 'standard';
-  Array.prototype.forEach.call(el.diff.querySelectorAll('button'), b => {
-    b.classList.toggle('on', b.dataset.d === G.difficulty);
-  });
-  G.best = Number(LS.get('g24.best', '0')) || 0;
-
-  deal();
-}
-
-document.addEventListener('DOMContentLoaded', init);
-</script>
+    search.addEventListener("input", renderGames);
+    renderFilters();
+    renderGames();
+  </script>
 </body>
 </html>

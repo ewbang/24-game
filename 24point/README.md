@@ -9,8 +9,13 @@
 **本地服务器**（如需验证 canonical / 社交分享标签）：
 
 ```bash
+# 在本游戏目录 24point/ 下执行
 python -m http.server 8000
 # 浏览器打开 http://localhost:8000/index.html
+
+# 或在仓库根目录执行，游戏地址为 /24point/index.html
+python -m http.server 8000
+# 浏览器打开 http://localhost:8000/24point/index.html
 ```
 
 无需安装依赖、无需构建步骤。二维码图片位于 `assets/`，随页面一同部署即可。
@@ -47,15 +52,18 @@ python -m http.server 8000
 
 ## 目录结构
 
+本仓库按游戏分子目录存放多个静态小游戏，当前游戏位于 `24point/`：
+
 ```
-.
-├── index.html                    # 全部页面、样式与脚本（单文件）
-└── assets/
-    ├── logo.svg                  # 横版 logo（品牌名 + 图标）
-    ├── logo-icon.svg             # 方形图标主文件（矢量）
-    ├── favicon-192.png           # 图标 PNG（192px，兼容旧环境 / iOS）
-    ├── favicon-512.png           # 图标 PNG（512px，PWA 场景）
-    └── miniprogram-qr.jpg        # 微信小程序码原图（1280px）
+game.ewbang.com/
+├── 24point/                      # 凑廿四（本游戏）
+│   ├── index.html                # 全部页面、样式与脚本（单文件）
+│   └── assets/
+│       ├── logo.svg              # 横版 logo（品牌名 + 图标）
+│       ├── logo-icon.svg         # 方形图标主文件（矢量）
+│       ├── favicon-192.png       # 图标 PNG（192px，兼容旧环境 / iOS）
+│       ├── favicon-512.png       # 图标 PNG（512px，PWA 场景）
+│       └── miniprogram-qr.jpg    # 微信小程序码原图（1280px）
 ```
 
 Logo 以网站既有的青绿（`#0f766e`）为主色、琥珀金（`#c9a227`）为点缀，核心图形是描边风格的「24」，背景四张半透明纸牌暗示玩法。已设置为站点 favicon，并置于页头标题左侧。
